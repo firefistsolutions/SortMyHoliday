@@ -88,23 +88,14 @@ export const DestinationGallery: React.FC = () => {
               </div>
 
               {/* Content Overlay */}
-              <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8 lg:p-10 text-white z-10">
-                <h3 
-                  className="text-[var(--text-3xl)] md:text-[var(--text-4xl)] font-serif font-bold mb-2 transform translate-y-0 group-hover:-translate-y-1 transition-transform duration-300"
-                  style={{ fontFamily: 'var(--font-serif)', lineHeight: 'var(--leading-tight)' }}
-                >
+              <div className="destination-text-overlay absolute inset-0 flex flex-col justify-end items-center text-center text-white z-10">
+                <h3 className="destination-name font-serif font-bold transform translate-y-0 group-hover:-translate-y-1 transition-transform duration-300">
                   {destination.name}
                 </h3>
-                <p 
-                  className="text-[var(--text-lg)] md:text-[var(--text-xl)] mb-4 opacity-90 transform translate-y-0 group-hover:-translate-y-1 transition-transform duration-300"
-                  style={{ fontFamily: 'var(--font-sans)' }}
-                >
+                <p className="destination-desc opacity-90 transform translate-y-0 group-hover:-translate-y-1 transition-transform duration-300">
                   {destination.description}
                 </p>
-                <span 
-                  className="inline-flex items-center gap-2 text-[var(--text-base)] md:text-[var(--text-lg)] font-semibold opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
-                  style={{ fontFamily: 'var(--font-sans)' }}
-                >
+                <span className="destination-discover inline-flex items-center justify-center gap-2 font-semibold opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
                   Discover →
                 </span>
               </div>
