@@ -1,26 +1,556 @@
 @import "tailwindcss";
+@import "aos/dist/aos.css";
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+@import "leaflet/dist/leaflet.css";
 
+/* ============================================
+   DESIGN SYSTEM - COLOR PALETTE
+   ============================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors */
+  --primary-black: #000000;
+  --accent-orange: #C15A00;
+  --accent-orange-hover: #A04500;
+  --warm-grey: #444444;
+  --off-white: #F8F8F8;
+  --light-sand: #EFECE8;
+  --pure-white: #FFFFFF;
+
+  /* Legacy variables for compatibility */
+  --background: var(--pure-white);
+  --foreground: var(--primary-black);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+:root {
+  /* Font Families */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  
+  /* Font Sizes */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  --text-6xl: 3.75rem;   /* 60px */
+  
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+  --leading-loose: 2;
+  
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+   SPACING SYSTEM
+   ============================================ */
+:root {
+  --spacing-xxs: 0.5rem;   /* 8px */
+  --spacing-xs: 1rem;      /* 16px */
+  --spacing-sm: 1.5rem;    /* 24px */
+  --spacing-md: 2.5rem;    /* 40px */
+  --spacing-lg: 4rem;      /* 64px */
+  --spacing-xl: 6rem;      /* 96px */
+  --spacing-xxl: 8rem;     /* 128px */
+}
+
+/* ============================================
+   LAYOUT & CONTAINER
+   ============================================ */
+:root {
+  --container-max-width: 1280px;
+  --container-padding-desktop: 5rem;   /* 80px */
+  --container-padding-tablet: 2.5rem;   /* 40px */
+  --container-padding-mobile: 1.5rem;  /* 24px */
+  
+  --section-spacing-desktop: 7.5rem;   /* 120px */
+  --section-spacing-tablet: 5rem;     /* 80px */
+  --section-spacing-mobile: 3.75rem;   /* 60px */
+}
+
+/* ============================================
+   BORDER RADIUS
+   ============================================ */
+:root {
+  --radius-sm: 0.5rem;   /* 8px */
+  --radius-md: 1rem;      /* 16px */
+  --radius-lg: 1.5rem;    /* 24px */
+  --radius-full: 50%;
+}
+
+/* ============================================
+   SHADOWS
+   ============================================ */
+:root {
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.15);
+  --shadow-accent: 0 8px 30px rgba(193, 90, 0, 0.3);
+  --shadow-accent-hover: 0 12px 40px rgba(193, 90, 0, 0.4);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+}
+
+/* Typography Utility Classes */
+.heading-hero {
+  font-family: var(--font-serif);
+  font-size: var(--text-5xl);
+  line-height: var(--leading-tight);
+  font-weight: var(--font-bold);
+}
+
+@media (min-width: 768px) {
+  .heading-hero {
+    font-size: var(--text-6xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .heading-hero {
+    font-size: var(--text-7xl);
+  }
+}
+
+@media (min-width: 1280px) {
+  .heading-hero {
+    font-size: var(--text-8xl);
+  }
+}
+
+.heading-section {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  line-height: var(--leading-tight);
+  font-weight: var(--font-bold);
+}
+
+@media (min-width: 768px) {
+  .heading-section {
+    font-size: var(--text-5xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .heading-section {
+    font-size: var(--text-6xl);
+  }
+}
+
+.body-text {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+}
+
+.body-text-lg {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+/* ============================================
+   ACCESSIBILITY - REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   SECTION STYLES
+   ============================================ */
+.section {
+  padding: var(--section-spacing-mobile) 0;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: var(--section-spacing-tablet) 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--section-spacing-desktop) 0;
+  }
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding-mobile);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--container-padding-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 var(--container-padding-desktop);
+  }
+}
+
+/* ============================================
+   CUSTOM CURSOR
+   ============================================ */
+html.custom-cursor-active {
+  cursor: none;
+}
+
+/* ============================================
+   SWIPER CUSTOM STYLES
+   ============================================ */
+.featured-packages-swiper {
+  overflow: hidden;
+  padding: 0 60px;
+  position: relative;
+  width: 100%;
+}
+
+.featured-packages-swiper .swiper-wrapper {
+  display: flex;
+  align-items: stretch;
+}
+
+.featured-packages-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.featured-packages-swiper .swiper-button-next,
+.featured-packages-swiper .swiper-button-prev {
+  color: var(--accent-orange);
+  background: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  top: 45%;
+  margin-top: -25px;
+  z-index: 10;
+}
+
+.featured-packages-swiper .swiper-button-next {
+  right: 0;
+}
+
+.featured-packages-swiper .swiper-button-prev {
+  left: 0;
+}
+
+.featured-packages-swiper .swiper-button-next:hover,
+.featured-packages-swiper .swiper-button-prev:hover {
+  background: var(--accent-orange);
+  color: white;
+  transform: scale(1.1);
+}
+
+.featured-packages-swiper .swiper-button-next::after,
+.featured-packages-swiper .swiper-button-prev::after {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.featured-packages-swiper .swiper-pagination {
+  position: relative;
+  bottom: auto;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+}
+
+.featured-packages-swiper .swiper-pagination-bullet {
+  background: var(--warm-grey);
+  opacity: 0.5;
+  width: 12px;
+  height: 12px;
+  transition: all 0.3s ease;
+}
+
+.featured-packages-swiper .swiper-pagination-bullet-active {
+  background: var(--accent-orange);
+  opacity: 1;
+  width: 30px;
+  border-radius: 6px;
+}
+
+/* Testimonials Swiper Styles */
+.testimonials-swiper {
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.testimonials-swiper .swiper-button-next,
+.testimonials-swiper .swiper-button-prev {
+  color: var(--accent-orange);
+  background: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  top: 50%;
+  margin-top: -25px;
+  z-index: 10;
+}
+
+.testimonials-swiper .swiper-button-next {
+  right: 0;
+}
+
+.testimonials-swiper .swiper-button-prev {
+  left: 0;
+}
+
+.testimonials-swiper .swiper-button-next:hover,
+.testimonials-swiper .swiper-button-prev:hover {
+  background: var(--accent-orange);
+  color: white;
+  transform: scale(1.1);
+}
+
+.testimonials-swiper .swiper-button-next::after,
+.testimonials-swiper .swiper-button-prev::after {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.testimonials-swiper .swiper-pagination {
+  position: relative;
+  bottom: auto;
+  margin-top: 3rem;
+}
+
+.testimonials-swiper .swiper-pagination-bullet {
+  background: var(--warm-grey);
+  opacity: 0.5;
+  width: 12px;
+  height: 12px;
+  transition: all 0.3s ease;
+}
+
+.testimonials-swiper .swiper-pagination-bullet-active {
+  background: var(--accent-orange);
+  opacity: 1;
+  width: 30px;
+  border-radius: 6px;
+}
+
+/* Modern Testimonials Swiper Styles */
+.testimonials-swiper-modern {
+  overflow: hidden;
+  padding: 0 80px 60px;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.testimonials-swiper-modern .swiper-wrapper {
+  display: flex;
+  align-items: stretch;
+}
+
+.testimonials-swiper-modern .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.testimonials-swiper-modern .swiper-button-next,
+.testimonials-swiper-modern .swiper-button-prev {
+  color: var(--accent-orange);
+  background: white;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  top: 50%;
+  margin-top: -28px;
+  z-index: 10;
+  border: 2px solid transparent;
+}
+
+.testimonials-swiper-modern .swiper-button-next {
+  right: 10px;
+}
+
+.testimonials-swiper-modern .swiper-button-prev {
+  left: 10px;
+}
+
+.testimonials-swiper-modern .swiper-button-next:hover,
+.testimonials-swiper-modern .swiper-button-prev:hover {
+  background: var(--accent-orange);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(193, 90, 0, 0.3);
+  border-color: var(--accent-orange);
+}
+
+.testimonials-swiper-modern .swiper-button-next::after,
+.testimonials-swiper-modern .swiper-button-prev::after {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.testimonials-swiper-modern .swiper-pagination {
+  position: relative;
+  bottom: auto;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.testimonials-swiper-modern .swiper-pagination-bullet {
+  background: #d1d5db;
+  opacity: 1;
+  width: 10px;
+  height: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 0 6px;
+}
+
+.testimonials-swiper-modern .swiper-pagination-bullet-active {
+  background: var(--accent-orange);
+  width: 32px;
+  border-radius: 5px;
+  transform: scale(1.2);
+}
+
+/* Testimonial Card Modern Styles */
+.testimonial-card-modern {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 3rem 2.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .testimonial-card-modern {
+    padding: 4rem 3.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .testimonial-card-modern {
+    padding: 5rem 4rem !important;
+  }
+}
+
+.testimonial-card-modern:hover {
+  transform: translateY(-8px);
+}
+
+@media (max-width: 768px) {
+  .testimonials-swiper-modern {
+    padding: 0 60px 50px;
+  }
+
+  .testimonials-swiper-modern .swiper-button-next,
+  .testimonials-swiper-modern .swiper-button-prev {
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+  }
+
+  .testimonials-swiper-modern .swiper-button-next {
+    right: 5px;
+  }
+
+  .testimonials-swiper-modern .swiper-button-prev {
+    left: 5px;
+  }
+
+  .testimonials-swiper-modern .swiper-button-next::after,
+  .testimonials-swiper-modern .swiper-button-prev::after {
+    font-size: 18px;
+  }
+}
+
+/* ============================================
+   STEP HOVER EFFECTS
+   ============================================ */
+.step-number {
+  transition: all 0.5s ease;
+}
+
+.step:hover .step-number {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ============================================
+   SCROLL INDICATOR ANIMATION
+   ============================================ */
+@keyframes pulse-line {
+  0%, 100% {
+    height: 30px;
+  }
+  50% {
+    height: 50px;
+  }
+}
+
+.scroll-indicator-line {
+  animation: pulse-line 2s ease-in-out infinite;
 }
