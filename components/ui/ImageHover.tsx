@@ -5,7 +5,7 @@ import Image, { ImageProps } from 'next/image';
 import { gsap, prefersReducedMotion } from '@/lib/animations/gsap-config';
 import { cn } from '@/lib/utils/cn';
 
-interface ImageHoverProps extends Omit<ImageProps, 'onMouseEnter' | 'onMouseLeave'> {
+interface ImageHoverProps extends Omit<ImageProps, 'onMouseEnter' | 'onMouseLeave' | 'className'> {
   hoverScale?: number;
   hoverBrightness?: number;
   className?: string;
@@ -56,7 +56,7 @@ export const ImageHover: React.FC<ImageHoverProps> = ({
 
   return (
     <div ref={imageRef} className={cn('overflow-hidden', className)}>
-      <Image {...props} className={cn('transition-transform duration-700', props.className)} />
+      <Image {...props} />
     </div>
   );
 };

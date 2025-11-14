@@ -25,7 +25,7 @@ gsap.defaults({
 });
 
 // Check for reduced motion preference
-export const prefersReducedMotion = (): boolean => {
+const prefersReducedMotion = (): boolean => {
   if (typeof window === 'undefined') return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 };

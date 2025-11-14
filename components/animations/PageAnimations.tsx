@@ -103,8 +103,12 @@ export const PageAnimations: React.FC<PageAnimationsProps> = ({
     return () => {
       clearTimeout(timer);
       ScrollTrigger.getAll().forEach((trigger) => {
-        if (trigger.vars.trigger?.hasAttribute?.('data-section-animated')) {
-          trigger.kill();
+        const triggerElement = trigger.vars.trigger;
+        if (triggerElement && typeof triggerElement === 'object' && 'hasAttribute' in triggerElement) {
+          const element = triggerElement as Element;
+          if (element.hasAttribute('data-section-animated')) {
+            trigger.kill();
+          }
         }
       });
       hasAnimated.current = false;

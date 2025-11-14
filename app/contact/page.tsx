@@ -123,21 +123,22 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!validateForm()) {
-      // Shake animation for errors
-      const errorFields = Object.keys(errors);
-      errorFields.forEach((field) => {
-        const input = document.querySelector(`#${field}`);
-        if (input) {
-          gsap.to(input, {
-            x: [-10, 10, -10, 10, 0],
-            duration: 0.5,
-            ease: 'power2.out',
+        if (!validateForm()) {
+          // Shake animation for errors
+          const errorFields = Object.keys(errors);
+          errorFields.forEach((field) => {
+            const input = document.querySelector(`#${field}`);
+            if (input) {
+              const tl = gsap.timeline();
+              tl.to(input, { x: -10, duration: 0.1, ease: 'power2.out' })
+                .to(input, { x: 10, duration: 0.1, ease: 'power2.out' })
+                .to(input, { x: -10, duration: 0.1, ease: 'power2.out' })
+                .to(input, { x: 10, duration: 0.1, ease: 'power2.out' })
+                .to(input, { x: 0, duration: 0.1, ease: 'power2.out' });
+            }
           });
+          return;
         }
-      });
-      return;
-    }
 
     setIsSubmitting(true);
     
