@@ -1,10 +1,12 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { gsap } from '@/lib/animations/gsap-config';
 
 export const CustomCursor: React.FC = () => {
   const [isDesktop, setIsDesktop] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const cursorContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Only show custom cursor on desktop
@@ -29,10 +31,11 @@ export const CustomCursor: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!isDesktop) return;
+    if (!isDesktop || !cursorContainerRef.current) return;
 
-    const cursorDot = document.querySelector('.cursor-dot') as HTMLElement;
-    const cursorOutline = document.querySelector('.cursor-outline') as HTMLElement;
+    const cursorDot = cursorContainerRef.current.querySelector('.cursor-dot') as HTMLElement;
+    const cursorOutline = cursorContainerRef.current.querySelector('.cursor-outline') as HTMLElement;
+    const cursorContainer = cursorContainerRef.current;
 
     if (!cursorDot || !cursorOutline) return;
 
@@ -46,25 +49,42 @@ export const CustomCursor: React.FC = () => {
       mouseY = e.clientY;
     };
 
+    const handleMouseDown = () => {
+      gsap.to(cursorOutline, { scale: 1.3, duration: 0.2 });
+    };
+
+    const handleMouseUp = () => {
+      gsap.to(cursorOutline, { scale: 1, duration: 0.2 });
+    };
+
+    const handleMouseLeave = () => {
+      setIsVisible(false);
+    };
+
+    const handleMouseEnter = () => {
+      setIsVisible(true);
+    };
+
     // Smooth cursor follow with GSAP
     const updateCursor = () => {
       const speed = 0.15;
       cursorX += (mouseX - cursorX) * speed;
       cursorY += (mouseY - cursorY) * speed;
 
-      gsap.set(cursorDot, { 
-        x: mouseX - 4, 
-        y: mouseY - 4 
-      });
-      gsap.set(cursorOutline, { 
-        x: cursorX - 20, 
-        y: cursorY - 20 
+      // Position the cursor container at mouse position (smooth for outline, instant for dot)
+      gsap.set(cursorContainer, { 
+        left: mouseX, 
+        top: mouseY 
       });
 
       requestAnimationFrame(updateCursor);
     };
 
     document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mousedown', handleMouseDown);
+    document.addEventListener('mouseup', handleMouseUp);
+    document.addEventListener('mouseleave', handleMouseLeave);
+    document.addEventListener('mouseenter', handleMouseEnter);
     updateCursor();
 
     // Cursor interactions
@@ -82,15 +102,43 @@ export const CustomCursor: React.FC = () => {
 
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mousedown', handleMouseDown);
+      document.removeEventListener('mouseup', handleMouseUp);
+      document.removeEventListener('mouseleave', handleMouseLeave);
+      document.removeEventListener('mouseenter', handleMouseEnter);
     };
   }, [isDesktop]);
 
-  if (!isDesktop) return null;
+  if (!isDesktop || !isVisible) return null;
 
   return (
-    <div className="custom-cursor fixed top-0 left-0 z-[9999] pointer-events-none">
-      <div className="cursor-dot w-2 h-2 bg-[var(--accent-orange)] rounded-full absolute top-0 left-0" />
-      <div className="cursor-outline w-10 h-10 border-2 border-[var(--accent-orange)] rounded-full absolute top-0 left-0 opacity-50" />
+    <div 
+      ref={cursorContainerRef}
+      id="cursor"
+      className="custom-cursor fixed top-0 left-0 z-[9999] pointer-events-none"
+      style={{
+        mixBlendMode: 'difference',
+        opacity: isVisible ? 1 : 0,
+        transition: 'opacity 0.2s',
+        transform: 'translate(-50%, -50%)',
+      }}
+    >
+      <div 
+        className="cursor-outline w-10 h-10 border-2 border-white rounded-full absolute"
+        style={{
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+        }}
+      />
+      <div 
+        className="cursor-dot w-2 h-2 bg-white rounded-full absolute"
+        style={{
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+        }}
+      />
     </div>
   );
 };

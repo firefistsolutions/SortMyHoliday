@@ -248,7 +248,12 @@ h1, h2, h3, h4, h5, h6 {
    CUSTOM CURSOR
    ============================================ */
 html.custom-cursor-active {
-  cursor: none;
+  cursor: none !important;
+}
+
+/* Hide default cursor globally when custom cursor is active */
+html.custom-cursor-active * {
+  cursor: none !important;
 }
 
 /* ============================================
