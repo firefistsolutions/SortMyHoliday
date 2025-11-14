@@ -9,14 +9,26 @@ export const Providers: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   useEffect(() => {
-    // Initialize AOS
-    initAOS();
+    // Initialize AOS after a short delay to ensure DOM is ready
+    const initTimer = setTimeout(() => {
+      initAOS();
+    }, 100);
 
     // Refresh AOS on window load
-    window.addEventListener('load', refreshAOS);
+    const handleLoad = () => {
+      refreshAOS();
+    };
+    window.addEventListener('load', handleLoad);
+
+    // Also refresh after a delay
+    const refreshTimer = setTimeout(() => {
+      refreshAOS();
+    }, 500);
 
     return () => {
-      window.removeEventListener('load', refreshAOS);
+      clearTimeout(initTimer);
+      clearTimeout(refreshTimer);
+      window.removeEventListener('load', handleLoad);
     };
   }, []);
 

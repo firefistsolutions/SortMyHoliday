@@ -12,6 +12,7 @@ export const initAOS = () => {
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
+  // Initialize AOS with proper settings
   AOS.init({
     duration: 800,
     easing: 'ease-out-cubic',
@@ -20,7 +21,13 @@ export const initAOS = () => {
     delay: 0,
     anchorPlacement: 'top-bottom',
     disable: prefersReducedMotion, // Disable if user prefers reduced motion
+    startEvent: 'DOMContentLoaded', // Start on DOM ready
   });
+
+  // Refresh AOS after a short delay to ensure all elements are rendered
+  setTimeout(() => {
+    AOS.refresh();
+  }, 100);
 };
 
 export const refreshAOS = () => {

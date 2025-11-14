@@ -51,7 +51,7 @@ const destinations = [
 
 export const DestinationGallery: React.FC = () => {
   return (
-    <section className="section bg-[var(--off-white)] py-20 md:py-24 lg:py-32">
+    <section className="section bg-[var(--off-white)] py-20 md:py-24 lg:py-32 destination-gallery-section">
       <div className="container mx-auto px-6 md:px-10 lg:px-20">
         <h2
           className="text-[var(--text-5xl)] md:text-[var(--text-6xl)] lg:text-[4.5rem] font-serif font-bold text-center text-[var(--primary-black)]"
@@ -65,12 +65,12 @@ export const DestinationGallery: React.FC = () => {
           Explore Destinations
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
+        <div className="destination-gallery-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3" style={{ gap: '30px' }}>
           {destinations.map((destination, index) => (
             <Link
               key={destination.id}
               href={destination.href}
-              className="gallery-item group relative h-80 md:h-96 lg:h-[500px] rounded-2xl overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.08)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.12)] transition-all duration-300"
+              className="gallery-item group relative h-96 md:h-[450px] lg:h-[600px] rounded-2xl overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.08)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.12)] transition-all duration-300"
               data-aos="zoom-in"
               data-aos-delay={index * 100}
             >

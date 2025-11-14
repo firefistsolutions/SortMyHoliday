@@ -530,6 +530,12 @@ html.custom-cursor-active {
 /* ============================================
    DESTINATION GALLERY STYLES
    ============================================ */
+/* Destination Gallery Grid Gap */
+.destination-gallery-section .destination-gallery-grid,
+.destination-gallery-grid {
+  gap: 30px !important;
+}
+
 .destination-text-overlay {
   padding: 3rem 2.5rem !important;
 }
@@ -637,15 +643,1831 @@ html.custom-cursor-active {
 }
 
 /* ============================================
-   STEP HOVER EFFECTS
+   GSAP ANIMATION INITIAL STATES
    ============================================ */
-.step-number {
-  transition: all 0.5s ease;
+.hero-title,
+.hero-subtitle,
+.hero-cta {
+  will-change: transform, opacity;
 }
 
-.step:hover .step-number {
-  opacity: 1;
-  transform: scale(1.1);
+/* Prevent layout shift during animations */
+.hero-title,
+.hero-subtitle {
+  min-height: 1em;
+}
+
+/* Smooth scroll indicator styling */
+.scroll-indicator {
+  transition: opacity 0.3s ease;
+}
+
+.scroll-indicator-line {
+  will-change: transform;
+  transform-origin: top;
+}
+
+/* Ensure sections are visible by default (GSAP will override if needed) */
+section {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Ensure sections are always visible - override any GSAP initial states */
+section:not(:first-of-type) {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* AOS will handle its own initial states - don't override */
+/* AOS elements start hidden and animate in */
+
+/* ============================================
+   ANIMATED PLANE STYLES
+   ============================================ */
+.animated-car-container {
+  z-index: 999 !important; /* Below header (1000) but above content */
+  pointer-events: none !important;
+}
+
+.animated-car-container > div {
+  z-index: 1000 !important;
+  pointer-events: none !important;
+}
+
+/* Ensure plane SVG is visible */
+.animated-car-container svg {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Ensure plane container is always visible */
+.animated-car-container[data-animated-car="true"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+    /* ============================================
+       STEP HOVER EFFECTS
+       ============================================ */
+    .step-number {
+      transition: all 0.5s ease;
+    }
+
+    .step:hover .step-number {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    /* ============================================
+       TOURS LISTING PAGE STYLES
+       ============================================ */
+    /* Tours Grid - Consistent Gap */
+    .tours-listing-section .tours-grid-wrapper {
+      width: 100%;
+    }
+
+    .tours-listing-section .tours-grid,
+    .tours-grid {
+      gap: 2rem !important; /* 32px */
+    }
+
+    @media (min-width: 768px) {
+      .tours-listing-section .tours-grid,
+      .tours-grid {
+        gap: 2.5rem !important; /* 40px */
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tours-listing-section .tours-grid,
+      .tours-grid {
+        gap: 3rem !important; /* 48px */
+      }
+    }
+
+    /* Tour Card Content Spacing */
+    .tour-card-content {
+      padding: 1.5rem 1.5rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-card-content {
+        padding: 2rem 2rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tour-card-content {
+        padding: 2.5rem 2.5rem !important;
+      }
+    }
+
+    /* Tour Card Metadata */
+    .tour-card-metadata {
+      margin-bottom: 1.25rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-card-metadata {
+        margin-bottom: 1.5rem !important;
+      }
+    }
+
+    /* Tour Card Title */
+    .tour-card-title {
+      margin-bottom: 1rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-card-title {
+        margin-bottom: 1.25rem !important;
+      }
+    }
+
+    /* Tour Card Description */
+    .tour-card-description {
+      margin-bottom: 1.5rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-card-description {
+        margin-bottom: 2rem !important;
+      }
+    }
+
+    /* Tour Card Footer */
+    .tour-card-footer {
+      padding-top: 1.5rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-card-footer {
+        padding-top: 2rem !important;
+      }
+    }
+
+    /* Tour Filters Wrapper */
+    .tour-filters-wrapper {
+      padding: 1.5rem 1.5rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-filters-wrapper {
+        padding: 2rem 2rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tour-filters-wrapper {
+        padding: 2.5rem 2.5rem !important;
+      }
+    }
+
+    /* Tours Empty State */
+    .tours-empty-state {
+      padding-top: 5rem !important;
+      padding-bottom: 5rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tours-empty-state {
+        padding-top: 6rem !important;
+        padding-bottom: 6rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tours-empty-state {
+        padding-top: 8rem !important;
+        padding-bottom: 8rem !important;
+      }
+    }
+
+    /* ============================================
+       TOUR DETAIL PAGE STYLES
+       ============================================ */
+    /* Tour Gallery */
+    .tour-gallery-section {
+      width: 100%;
+    }
+
+    .tour-gallery-main {
+      width: 100%;
+    }
+
+    .tour-gallery-thumbs {
+      background: rgba(0, 0, 0, 0.5) !important;
+    }
+
+    /* Sticky Booking Bar */
+    .sticky-booking-bar {
+      will-change: transform;
+    }
+
+    .sticky-booking-content {
+      padding: 1rem 0 !important;
+    }
+
+    @media (min-width: 768px) {
+      .sticky-booking-content {
+        padding: 1.25rem 0 !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .sticky-booking-content {
+        padding: 1.5rem 0 !important;
+      }
+    }
+
+    /* Tour Overview */
+    .tour-overview-wrapper {
+      width: 100%;
+    }
+
+    .tour-overview-title {
+      margin-bottom: 1.5rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-overview-title {
+        margin-bottom: 2rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tour-overview-title {
+        margin-bottom: 2.5rem !important;
+      }
+    }
+
+    .tour-overview-metadata {
+      margin-bottom: 2rem !important;
+      padding-bottom: 2rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-overview-metadata {
+        margin-bottom: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tour-overview-metadata {
+        margin-bottom: 3rem !important;
+        padding-bottom: 3rem !important;
+      }
+    }
+
+    /* Tour Highlights */
+    .tour-highlights-grid {
+      gap: 1rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-highlights-grid {
+        gap: 1.5rem !important;
+      }
+    }
+
+    .tour-highlight-item {
+      padding: 1rem 1rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-highlight-item {
+        padding: 1.5rem 1.5rem !important;
+      }
+    }
+
+    /* Tour Itinerary */
+    .tour-itinerary-wrapper {
+      width: 100%;
+    }
+
+    .tour-itinerary-title {
+      margin-bottom: 2rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-itinerary-title {
+        margin-bottom: 2.5rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tour-itinerary-title {
+        margin-bottom: 3rem !important;
+      }
+    }
+
+    .tour-itinerary-list {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 1rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-itinerary-list {
+        gap: 1.5rem !important;
+      }
+    }
+
+    .tour-itinerary-header {
+      padding: 1.5rem 1.5rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-itinerary-header {
+        padding: 2rem 2rem !important;
+      }
+    }
+
+    .tour-itinerary-content > div {
+      padding: 0 1.5rem 1.5rem 1.5rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-itinerary-content > div {
+        padding: 0 2rem 2rem 2rem !important;
+      }
+    }
+
+    /* Tour Included */
+    .tour-included-wrapper {
+      width: 100%;
+    }
+
+    .tour-included-title {
+      margin-bottom: 2rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-included-title {
+        margin-bottom: 2.5rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tour-included-title {
+        margin-bottom: 3rem !important;
+      }
+    }
+
+    .tour-included-grid {
+      gap: 2rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-included-grid {
+        gap: 3rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tour-included-grid {
+        gap: 4rem !important;
+      }
+    }
+
+    .tour-included-list,
+    .tour-excluded-list {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 1rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-included-list,
+      .tour-excluded-list {
+        gap: 1.25rem !important;
+      }
+    }
+
+    /* Tour Map */
+    .tour-map-wrapper {
+      width: 100%;
+    }
+
+    .tour-map-title {
+      margin-bottom: 2rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-map-title {
+        margin-bottom: 2.5rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tour-map-title {
+        margin-bottom: 3rem !important;
+      }
+    }
+
+    /* Related Tours */
+    .related-tours-wrapper {
+      width: 100%;
+    }
+
+    .related-tours-title {
+      margin-bottom: 3rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .related-tours-title {
+        margin-bottom: 4rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .related-tours-title {
+        margin-bottom: 5rem !important;
+      }
+    }
+
+    .related-tours-grid {
+      gap: 2rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .related-tours-grid {
+        gap: 2.5rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .related-tours-grid {
+        gap: 3rem !important;
+      }
+    }
+
+    /* Tour Gallery Swiper Styles */
+    .tour-gallery-main-swiper .swiper-button-next,
+    .tour-gallery-main-swiper .swiper-button-prev {
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .tour-gallery-main-swiper .swiper-button-next:hover,
+    .tour-gallery-main-swiper .swiper-button-prev:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+
+    .tour-gallery-main-swiper .swiper-button-next::after,
+    .tour-gallery-main-swiper .swiper-button-prev::after {
+      font-size: 20px;
+    }
+
+    .tour-gallery-thumbs-swiper .swiper-slide-thumb-active .tour-gallery-thumb {
+      border-color: var(--accent-orange) !important;
+      opacity: 1;
+    }
+
+    .tour-gallery-thumbs-swiper .tour-gallery-thumb {
+      opacity: 0.6;
+      transition: all 0.3s ease;
+    }
+
+    .tour-gallery-thumbs-swiper .tour-gallery-thumb:hover {
+      opacity: 1;
+    }
+
+    /* Tour Detail Breadcrumbs */
+    .tour-detail-breadcrumbs {
+      margin-bottom: 2rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-detail-breadcrumbs {
+        margin-bottom: 2.5rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tour-detail-breadcrumbs {
+        margin-bottom: 3rem !important;
+      }
+    }
+
+    /* Tour Detail Content Section Spacing */
+    .tour-detail-content-section > .container > div {
+      margin-bottom: 4rem !important;
+    }
+
+    @media (min-width: 768px) {
+      .tour-detail-content-section > .container > div {
+        margin-bottom: 5rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tour-detail-content-section > .container > div {
+        margin-bottom: 6rem !important;
+      }
+    }
+
+/* ============================================
+   DESTINATIONS LISTING PAGE STYLES
+   ============================================ */
+.destinations-page-header {
+  min-height: 50vh !important;
+}
+
+@media (min-width: 768px) {
+  .destinations-page-header {
+    min-height: 60vh !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .destinations-page-header {
+    min-height: 65vh !important;
+  }
+}
+
+.destinations-header-content {
+  padding: 4rem 0 !important;
+}
+
+@media (min-width: 768px) {
+  .destinations-header-content {
+    padding: 5rem 0 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .destinations-header-content {
+    padding: 6rem 0 !important;
+  }
+}
+
+.destinations-listing-section {
+  padding-top: 5rem !important;
+  padding-bottom: 5rem !important;
+}
+
+@media (min-width: 768px) {
+  .destinations-listing-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .destinations-listing-section {
+    padding-top: 8rem !important;
+    padding-bottom: 8rem !important;
+  }
+}
+
+.destinations-grid {
+  gap: 2rem !important;
+}
+
+@media (min-width: 768px) {
+  .destinations-grid {
+    gap: 2.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .destinations-grid {
+    gap: 3rem !important;
+  }
+}
+
+.destination-card {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ============================================
+   DESTINATION DETAIL PAGE STYLES
+   ============================================ */
+.destination-detail-hero {
+  min-height: 70vh !important;
+}
+
+@media (min-width: 768px) {
+  .destination-detail-hero {
+    min-height: 80vh !important;
+  }
+}
+
+.destination-hero-content {
+  padding: 4rem 0 !important;
+}
+
+@media (min-width: 768px) {
+  .destination-hero-content {
+    padding: 5rem 0 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .destination-hero-content {
+    padding: 6rem 0 !important;
+  }
+}
+
+.destination-detail-breadcrumbs {
+  padding: 1.5rem 0 !important;
+}
+
+@media (min-width: 768px) {
+  .destination-detail-breadcrumbs {
+    padding: 2rem 0 !important;
+  }
+}
+
+.destination-overview-section {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .destination-overview-section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .destination-overview-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+.destination-tours-section {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .destination-tours-section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .destination-tours-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+.destination-tours-grid {
+  gap: 2rem !important;
+}
+
+@media (min-width: 768px) {
+  .destination-tours-grid {
+    gap: 2.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .destination-tours-grid {
+    gap: 3rem !important;
+  }
+}
+
+.destination-map-section {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .destination-map-section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .destination-map-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+.destination-map-wrapper {
+  height: 500px !important;
+  width: 100% !important;
+  border-radius: 1rem !important;
+  overflow: hidden !important;
+}
+
+.destination-map-wrapper .leaflet-container {
+  height: 100% !important;
+  width: 100% !important;
+  border-radius: 1rem !important;
+}
+
+/* ============================================
+   CONTACT PAGE STYLES
+   ============================================ */
+.contact-page-header {
+  min-height: 50vh !important;
+}
+
+@media (min-width: 768px) {
+  .contact-page-header {
+    min-height: 60vh !important;
+  }
+}
+
+.contact-header-content {
+  padding: 4rem 0 !important;
+}
+
+@media (min-width: 768px) {
+  .contact-header-content {
+    padding: 5rem 0 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-header-content {
+    padding: 6rem 0 !important;
+  }
+}
+
+.contact-main-section {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .contact-main-section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-main-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+/* Contact Main Grid */
+.contact-main-grid {
+  gap: 3rem !important;
+}
+
+@media (min-width: 768px) {
+  .contact-main-grid {
+    gap: 4rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-main-grid {
+    gap: 5rem !important;
+  }
+}
+
+.contact-form-wrapper,
+.contact-info-wrapper {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.contact-form-title,
+.contact-info-title {
+  margin-bottom: 2rem !important;
+}
+
+@media (min-width: 768px) {
+  .contact-form-title,
+  .contact-info-title {
+    margin-bottom: 2.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-form-title,
+  .contact-info-title {
+    margin-bottom: 3rem !important;
+  }
+}
+
+.contact-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .contact-form {
+    gap: 2rem !important;
+  }
+}
+
+.contact-field-wrapper {
+  position: relative !important;
+  width: 100% !important;
+  margin-bottom: 0 !important;
+}
+
+.contact-label {
+  position: absolute !important;
+  left: 1rem !important;
+  pointer-events: none !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transform-origin: left center !important;
+  will-change: transform, color, font-size !important;
+  z-index: 1 !important;
+}
+
+.contact-label-default {
+  top: 1rem !important;
+  font-size: var(--text-base) !important;
+  color: var(--warm-grey) !important;
+}
+
+.contact-label-focused {
+  top: 0.5rem !important;
+  font-size: 0.875rem !important;
+  color: var(--accent-orange) !important;
+  transform: translateY(0) !important;
+}
+
+.contact-input {
+  width: 100% !important;
+  min-height: 56px !important;
+  padding: 1.5rem 1rem 1rem 1rem !important;
+  font-size: var(--text-base) !important;
+  background-color: white !important;
+  border: 2px solid #e5e7eb !important;
+  border-radius: 0.75rem !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+}
+
+.contact-input:focus {
+  border-color: var(--accent-orange) !important;
+  box-shadow: 0 0 0 3px rgba(193, 90, 0, 0.1) !important;
+}
+
+.contact-textarea {
+  min-height: 150px !important;
+  padding-top: 1.5rem !important;
+  resize: vertical !important;
+}
+
+.contact-input-default {
+  border-color: #e5e7eb !important;
+}
+
+.contact-input-default:focus {
+  border-color: var(--accent-orange) !important;
+  box-shadow: 0 0 0 3px rgba(193, 90, 0, 0.1) !important;
+}
+
+.contact-input-error {
+  border-color: #f87171 !important;
+}
+
+.contact-input-error:focus {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.contact-error-message {
+  margin-top: 0.5rem !important;
+  color: #dc2626 !important;
+  font-size: 0.875rem !important;
+  animation: fadeIn 0.3s ease-out !important;
+  display: block !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-success-message {
+  animation: slideIn 0.5s ease-out !important;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.contact-submit-button {
+  margin-top: 0.5rem !important;
+  min-height: 56px !important;
+  width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .contact-submit-button {
+    margin-top: 1rem !important;
+  }
+}
+
+.contact-info-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2rem !important;
+  margin-bottom: 3rem !important;
+}
+
+@media (min-width: 768px) {
+  .contact-info-list {
+    gap: 2.5rem !important;
+    margin-bottom: 4rem !important;
+  }
+}
+
+.contact-info-item {
+  padding-bottom: 2rem !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+  width: 100% !important;
+}
+
+.contact-info-item:last-of-type {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.contact-icon-wrapper {
+  transition: all 0.3s ease !important;
+}
+
+.contact-info-item:hover .contact-icon-wrapper {
+  background-color: var(--accent-orange) !important;
+  transform: scale(1.1) !important;
+}
+
+.contact-social-wrapper {
+  padding-top: 2rem !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+  width: 100% !important;
+}
+
+.contact-social-title {
+  margin-bottom: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .contact-social-title {
+    margin-bottom: 2rem !important;
+  }
+}
+
+.contact-social-links {
+  gap: 1rem !important;
+}
+
+@media (min-width: 768px) {
+  .contact-social-links {
+    gap: 1.5rem !important;
+  }
+}
+
+.contact-social-link {
+  transition: all 0.3s ease !important;
+  color: var(--primary-black) !important;
+}
+
+.contact-social-link:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 4px 12px rgba(193, 90, 0, 0.3) !important;
+}
+
+.contact-map-section {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .contact-map-section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-map-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+.contact-map-wrapper {
+  height: 500px !important;
+  width: 100% !important;
+  border-radius: 1rem !important;
+  overflow: hidden !important;
+}
+
+.contact-map-wrapper .leaflet-container {
+  height: 100% !important;
+  width: 100% !important;
+  border-radius: 1rem !important;
+}
+
+/* ============================================
+   ABOUT PAGE STYLES
+   ============================================ */
+.about-page-header {
+  min-height: 50vh !important;
+}
+
+@media (min-width: 768px) {
+  .about-page-header {
+    min-height: 60vh !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-page-header {
+    min-height: 70vh !important;
+  }
+}
+
+.about-header-content {
+  padding: 4rem 0 !important;
+}
+
+@media (min-width: 768px) {
+  .about-header-content {
+    padding: 5rem 0 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-header-content {
+    padding: 6rem 0 !important;
+  }
+}
+
+.about-story-section,
+.about-values-section,
+.about-mission-section,
+.about-team-section {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-story-section,
+  .about-values-section,
+  .about-mission-section,
+  .about-team-section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-story-section,
+  .about-values-section,
+  .about-mission-section,
+  .about-team-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+/* About Story Section */
+.about-story-grid {
+  gap: 3rem !important;
+  width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .about-story-grid {
+    gap: 4rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-story-grid {
+    gap: 5rem !important;
+  }
+}
+
+.about-story-content,
+.about-story-image {
+  width: 100% !important;
+}
+
+.about-story-title {
+  margin-bottom: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-story-title {
+    margin-bottom: 2rem !important;
+  }
+}
+
+.about-story-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-story-text {
+    gap: 2rem !important;
+  }
+}
+
+/* About Values Section */
+.about-values-header {
+  margin-bottom: 3rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-values-header {
+    margin-bottom: 4rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-values-header {
+    margin-bottom: 5rem !important;
+  }
+}
+
+.about-values-title {
+  margin-bottom: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-values-title {
+    margin-bottom: 2rem !important;
+  }
+}
+
+.about-values-grid {
+  gap: 2rem !important;
+  width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .about-values-grid {
+    gap: 2.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-values-grid {
+    gap: 3rem !important;
+  }
+}
+
+.about-value-card {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: all 0.3s ease !important;
+  height: 100% !important;
+}
+
+.about-value-card:hover {
+  transform: translateY(-4px) !important;
+}
+
+.about-value-content {
+  padding: 2rem 2rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .about-value-content {
+    padding: 2.5rem 2.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-value-content {
+    padding: 3rem 3rem !important;
+  }
+}
+
+.about-value-icon {
+  margin-bottom: 1rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-value-icon {
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+.about-value-title {
+  margin-bottom: 1rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-value-title {
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+.about-value-description {
+  flex: 1 !important;
+}
+
+/* About Mission Section */
+.about-mission-wrapper {
+  width: 100% !important;
+}
+
+.about-mission-title {
+  margin-bottom: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-mission-title {
+    margin-bottom: 2rem !important;
+  }
+}
+
+.about-mission-text {
+  margin-bottom: 2rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-mission-text {
+    margin-bottom: 3rem !important;
+  }
+}
+
+.about-mission-image {
+  width: 100% !important;
+  margin-top: 0 !important;
+}
+
+/* About Team Section */
+.about-team-header {
+  margin-bottom: 3rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-team-header {
+    margin-bottom: 4rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-team-header {
+    margin-bottom: 5rem !important;
+  }
+}
+
+.about-team-title {
+  margin-bottom: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-team-title {
+    margin-bottom: 2rem !important;
+  }
+}
+
+.about-team-grid {
+  gap: 2rem !important;
+  width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .about-team-grid {
+    gap: 2.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-team-grid {
+    gap: 3rem !important;
+  }
+}
+
+.about-team-card {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: all 0.3s ease !important;
+  height: 100% !important;
+}
+
+.about-team-card:hover {
+  transform: translateY(-4px) !important;
+}
+
+.about-team-image {
+  width: 100% !important;
+  flex-shrink: 0 !important;
+}
+
+.about-team-content {
+  padding: 1.5rem 1.5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+}
+
+@media (min-width: 768px) {
+  .about-team-content {
+    padding: 2rem 2rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-team-content {
+    padding: 2.5rem 2.5rem !important;
+  }
+}
+
+.about-team-name {
+  margin-bottom: 0.5rem !important;
+}
+
+.about-team-role {
+  margin-bottom: 1rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-team-role {
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+.about-team-bio {
+  flex: 1 !important;
+}
+
+/* About CTA Section */
+.about-cta-wrapper {
+  width: 100% !important;
+}
+
+.about-cta-title {
+  margin-bottom: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-cta-title {
+    margin-bottom: 2rem !important;
+  }
+}
+
+.about-cta-text {
+  margin-bottom: 2.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-cta-text {
+    margin-bottom: 3rem !important;
+  }
+}
+
+.about-cta-button {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+.about-cta-section {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .about-cta-section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-cta-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+/* ============================================
+   INSPIRATION PAGE STYLES
+   ============================================ */
+.inspiration-page-header {
+  min-height: 50vh !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-page-header {
+    min-height: 60vh !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inspiration-page-header {
+    min-height: 70vh !important;
+  }
+}
+
+.inspiration-header-content {
+  padding: 4rem 0 !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-header-content {
+    padding: 5rem 0 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inspiration-header-content {
+    padding: 6rem 0 !important;
+  }
+}
+
+.inspiration-featured-section,
+.inspiration-articles-section {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-featured-section,
+  .inspiration-articles-section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inspiration-featured-section,
+  .inspiration-articles-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+.inspiration-featured-title {
+  margin-bottom: 2rem !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-featured-title {
+    margin-bottom: 2.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inspiration-featured-title {
+    margin-bottom: 3rem !important;
+  }
+}
+
+.inspiration-featured-grid {
+  gap: 2rem !important;
+  width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-featured-grid {
+    gap: 2.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inspiration-featured-grid {
+    gap: 3rem !important;
+  }
+}
+
+.inspiration-featured-card {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: all 0.3s ease !important;
+}
+
+.inspiration-featured-image {
+  width: 100% !important;
+  margin-bottom: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-featured-image {
+    margin-bottom: 2rem !important;
+  }
+}
+
+.inspiration-featured-content {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+.inspiration-filters-wrapper {
+  width: 100% !important;
+  margin-bottom: 3rem !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-filters-wrapper {
+    margin-bottom: 4rem !important;
+  }
+}
+
+.inspiration-filters {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-filters {
+    gap: 1.5rem !important;
+  }
+}
+
+.inspiration-filter-button {
+  min-height: 44px !important;
+  white-space: nowrap !important;
+}
+
+.inspiration-articles-grid {
+  gap: 2rem !important;
+  width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-articles-grid {
+    gap: 2.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inspiration-articles-grid {
+    gap: 3rem !important;
+  }
+}
+
+.inspiration-article-card {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: all 0.3s ease !important;
+  height: 100% !important;
+}
+
+.inspiration-article-card:hover {
+  transform: translateY(-4px) !important;
+}
+
+.inspiration-article-image {
+  width: 100% !important;
+  flex-shrink: 0 !important;
+}
+
+.inspiration-article-content {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 1.5rem 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-article-content {
+    padding: 2rem 2rem !important;
+  }
+}
+
+.inspiration-empty-state {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-empty-state {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+/* ============================================
+   INSPIRATION DETAIL PAGE STYLES
+   ============================================ */
+.inspiration-detail-hero {
+  min-height: 60vh !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-detail-hero {
+    min-height: 70vh !important;
+  }
+}
+
+.inspiration-detail-header-content {
+  padding: 4rem 0 !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-detail-header-content {
+    padding: 5rem 0 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inspiration-detail-header-content {
+    padding: 6rem 0 !important;
+  }
+}
+
+.inspiration-detail-breadcrumbs {
+  padding: 1.5rem 0 !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-detail-breadcrumbs {
+    padding: 2rem 0 !important;
+  }
+}
+
+.inspiration-detail-content {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-detail-content {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inspiration-detail-content {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+.inspiration-article-content {
+  font-family: var(--font-sans) !important;
+  font-size: var(--text-lg) !important;
+  line-height: var(--leading-relaxed) !important;
+  color: var(--warm-grey) !important;
+}
+
+.inspiration-article-content h2 {
+  font-family: var(--font-serif) !important;
+  font-size: var(--text-3xl) !important;
+  font-weight: var(--font-bold) !important;
+  color: var(--primary-black) !important;
+  margin-top: 2rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.inspiration-article-content p {
+  margin-bottom: 1.5rem !important;
+}
+
+.inspiration-related-section {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 768px) {
+  .inspiration-related-section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inspiration-related-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+.tour-card {
+  will-change: transform, opacity;
+}
+
+/* Line clamp utility for description */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================
+   ADVANCED ANIMATION STYLES
+   ============================================ */
+/* Text Reveal Animation */
+.text-reveal-word {
+  display: inline-block !important;
+  overflow: hidden !important;
+  vertical-align: top !important;
+}
+
+.text-reveal-word > span {
+  display: inline-block !important;
+  will-change: transform, opacity !important;
+}
+
+/* Magnetic Button */
+.magnetic-button {
+  will-change: transform !important;
+}
+
+/* Ripple Effect */
+.ripple-effect {
+  position: absolute !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  will-change: transform, opacity !important;
+}
+
+/* Image Hover */
+.image-hover-container {
+  overflow: hidden !important;
+}
+
+.image-hover-container img {
+  will-change: transform, filter !important;
+}
+
+/* Card Hover */
+.card-hover {
+  will-change: transform, box-shadow !important;
+}
+
+/* Link Hover */
+.link-hover {
+  position: relative !important;
+  transition: color 0.3s ease !important;
+}
+
+.link-hover::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  height: 2px !important;
+  background-color: var(--accent-orange) !important;
+  width: 0 !important;
+  transition: width 0.3s ease !important;
+}
+
+.link-hover:hover::after {
+  width: 100% !important;
+}
+
+/* Page Transition Overlay */
+.page-transition-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 9998 !important;
+  background-color: var(--primary-black) !important;
+  pointer-events: none !important;
+  transform-origin: bottom !important;
+  will-change: transform, opacity !important;
 }
 
 /* ============================================

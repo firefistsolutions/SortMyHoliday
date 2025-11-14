@@ -31,20 +31,35 @@ export const Header: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
+    const mobileNav = document.querySelector('.mobile-nav');
+    const mobileNavItems = document.querySelectorAll('.mobile-nav li');
+    const mobileNavButton = document.querySelector('.mobile-nav button');
+
+    if (!mobileNav) return;
+
     // Animate mobile menu
     if (isMobileMenuOpen) {
       gsap.fromTo(
-        '.mobile-nav',
+        mobileNav,
         { x: '-100%', opacity: 0 },
         { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }
       );
       gsap.fromTo(
-        '.mobile-nav li',
+        mobileNavItems,
         { y: 20, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.3, stagger: 0.1, delay: 0.2 }
       );
+      if (mobileNavButton) {
+        gsap.fromTo(
+          mobileNavButton,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.3, delay: 0.5 }
+        );
+      }
     } else {
-      gsap.to('.mobile-nav', {
+      gsap.to(mobileNav, {
         x: '-100%',
         opacity: 0,
         duration: 0.3,

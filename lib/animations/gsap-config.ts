@@ -35,5 +35,5 @@ if (typeof window !== 'undefined' && prefersReducedMotion()) {
   gsap.globalTimeline.timeScale(0.01);
 }
 
-export { gsap, ScrollTrigger, ScrollToPlugin };
+export { gsap, ScrollTrigger, ScrollToPlugin, prefersReducedMotion };
 
